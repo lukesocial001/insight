@@ -1,0 +1,102 @@
+/* Ave Insight · 爱呜呜. Static and fully functional without motion. */
+.wooDefs{position:absolute;pointer-events:none;width:0;height:0;overflow:hidden}
+.wooHeader{--pet:99px;--padX:21px;--padY:20px;display:flex;align-items:center;position:relative;isolation:isolate;background:var(--card);border-radius:15px 15px 0 0;min-height:94px;overflow:hidden;padding:13px calc(var(--pet) + 5px) 12px var(--padX);margin:calc(-1 * var(--padY)) calc(-1 * var(--padX)) 17px;border-bottom:1px solid var(--line)}
+.wooHeader:before,.wooHeader:after{content:'';position:absolute;pointer-events:none;z-index:-1;background:var(--soft);height:190px;width:224px;top:13%;right:-78px;border-radius:50%;transform:rotate(-32deg)}
+.wooHeader:after{height:120px;top:75%;right:-55px;opacity:.65;background:var(--fog);width:320px;transform:rotate(-13deg)}
+.wooHeading{min-width:0;position:relative;z-index:1}
+.wooHeader .sec-h{margin:0;gap:10px;justify-content:flex-start;align-items:center;flex-wrap:wrap}
+.wooHeader .sec-h h2,.wooTab,.wooOptions,.wooOptions label,.wooOptions a,.wooHeader .sigsDate{display:flex;align-items:center}
+.wooHeader .sec-h h2{gap:4px;font-size:18px}
+.wooHeader .sec-h a{font-size:12px;gap:0;color:var(--blue);min-height:30px}
+.wooHeader .sigsDate{margin:7px 0 0;gap:4px 9px;justify-content:flex-start;flex-wrap:wrap;font-size:12px}
+.wooHeader .sigsDate .streamStatus{font-size:11.5px;gap:5px;white-space:nowrap}
+.wooHeader .sigsDate a{color:var(--muted)}
+.wooFace{position:absolute;right:8px;bottom:0;width:var(--pet);height:91px;padding:0;isolation:isolate;cursor:pointer;background:none;border-radius:40% 40% 0 0}
+.wooFace:focus-visible{outline-offset:-3px}
+.wooOrbit{position:absolute;width:84%;height:88%;border-radius:50%;background:#c4e2ff;left:11%;bottom:-23%}
+[data-theme=dark] .wooOrbit{background:#174687}
+.wooPeek{position:absolute;inset:0;width:100%;height:100%;transform-origin:52% 100%;pointer-events:none}
+.wooHero{position:absolute;display:block;max-width:none;left:-6%;top:-12%;width:112%;height:auto;clip-path:url(#wooSilhouette)}
+.wooLens{position:absolute;left:25%;top:35%;width:50%;height:17%;overflow:hidden;border-radius:12px;transform:rotate(-2deg)}
+.wooLens:after{content:'';position:absolute;inset:-4px auto -4px 0;width:10px;background:#eefaff;opacity:0;transform:skewX(-25deg)}
+.wooStars{position:absolute;inset:0;pointer-events:none}
+.wooStars svg{position:absolute;width:14px;color:var(--blue);top:30%;left:-5%}
+.wooStars svg:nth-child(2){width:9px;top:16%;left:7%;color:#7bc5f8}
+.wooStars svg:nth-child(3){width:11px;top:19%;left:auto;right:-2%;color:#ffb535}
+.wooTab{position:absolute;bottom:0;right:6px;gap:1px;font-size:11px;font-weight:600;line-height:16px;color:white;background:#145fd8;border:1px solid var(--card);border-radius:12px;padding:0 3px 0 7px}
+.wooFace:hover .wooTab{background:#094caf}
+.wooFlash{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;margin:0 0 12px;isolation:isolate;min-height:74px}
+.wooFlash .pageHeading{margin:0;justify-content:flex-start;gap:12px;align-items:baseline;flex-wrap:wrap;max-width:calc(100% - 95px)}
+.wooFlash .wooFace{--pet:85px;height:78px;right:7px;overflow:clip;border-radius:44%}
+.wooFlash .wooStars svg:first-child{left:0}
+.wooFlash .wooStars svg:nth-child(3){right:0}
+.wooFlash .wooTab{bottom:0}
+.wooFlash .wooOrbit{bottom:-10%}
+.wooFlash .wooTab{right:20px}
+footer .openWoo{display:block;text-align:left;padding:0;margin:8px 0;color:var(--muted);font-size:14px}
+footer .openWoo:hover{color:var(--blue)}
+body:has(#wooBrief[open]){overflow:hidden}
+#wooBrief{padding:0;width:min(420px,calc(100vw - 28px));max-height:calc(94dvh - env(safe-area-inset-bottom,0px));overscroll-behavior:contain;overflow:auto}
+#wooBrief::backdrop{background:rgba(8,22,49,.46)}
+.wooCover{isolation:isolate;position:relative;min-height:117px;padding:31px 20px 20px;overflow:hidden;background:#eaf4fe;color:#124db1}
+.wooCover>div{position:relative;z-index:1}
+.wooCover>div>span{font-size:12.5px;font-weight:650}
+.wooCover h2{color:#102f60;font-size:24px;line-height:1.4;margin:4px 0 0}
+.wooCover img{position:absolute;right:36px;bottom:-4%;height:112%;width:auto;mix-blend-mode:multiply;mask-image:linear-gradient(to right,transparent,#000 16%,#000 88%,transparent)}
+.wooCover .wooStars{inset:5px 41px 0 auto;width:112px}
+.wooCover .wooStars svg:nth-child(1){top:21%;left:-11%;width:12px}
+.wooCover .wooStars svg:nth-child(2){top:42%;left:-19%}
+.wooCover .wooStars svg:nth-child(3){top:65%;right:-3%}
+#wooClose{display:grid;place-items:center;position:absolute;right:9px;top:9px;background:#ffffffd9;border-radius:50%;width:32px;height:32px;padding:0;color:#15325e}
+.wooLinks{padding:4px 18px}
+.wooLinks>a{display:grid;grid-template-columns:36px minmax(0,1fr) 18px;align-items:center;gap:12px;padding:15px 0;color:var(--muted)}
+.wooLinks>a+a{border-top:1px solid var(--line)}
+.wooLinks b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px;font-weight:600;line-height:1.5;margin-top:3px;color:var(--ink)}
+.wooLinks a:hover b{color:var(--blue)}
+.wooLinks small{font-size:12px}
+.wooIcon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--blue)}
+.wooOptions{justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0;padding:12px 18px;border-top:1px solid var(--line);background:var(--sub);color:var(--muted);font-size:13px}
+.wooOptions a,.wooOptions label{gap:6px;min-height:32px;cursor:pointer}
+.wooOptions input{cursor:pointer;width:17px;height:17px;accent-color:var(--blue)}
+.wooEmpty{display:block;object-fit:cover;border-radius:50%;margin:0 auto 16px;border:2px solid var(--soft)}
+#results .wooEmpty{margin:20px auto 12px}
+#results .wooEmpty+button{display:flex;margin:0 auto 10px}
+#toast:has(img){bottom:calc(28px + env(safe-area-inset-bottom,0px) + var(--woo-lift,0px));display:flex;align-items:center;gap:9px;padding:5px 17px 5px 5px;width:max-content;max-width:calc(100vw - 24px)}
+#toast img{border-radius:50%;object-fit:cover}
+@media(max-width:1190px){.wooHeader{--padX:18px;--padY:18px;--pet:89px}.wooFace{right:5px;height:84px}}
+@media(max-width:960px){.wooHeader{--pet:102px}.wooFace{height:91px;right:14px}}
+@media(max-width:640px){.wooHeader{--padX:16px;--padY:15px;--pet:94px;min-height:88px;border-radius:12px 12px 0 0;margin-bottom:14px}.wooFace{height:87px;right:8px}.wooHeader .sec-h h2{font-size:17px}.wooFlash .pageHeading{gap:4px 8px}.wooHeader .sigsDate{margin-top:4px}}
+@media(max-width:370px){.wooHeader{--pet:82px}.wooFace{height:79px;right:4px}.wooHeader .sec-h{gap:5px}.wooCover{padding-inline:15px}.wooCover h2{font-size:21px}.wooCover img{height:95%;right:24px}.wooCover .wooStars{display:none}.wooLinks{padding:2px 13px}.wooLinks>a{gap:9px}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion=on] .wooWave .wooPeek{animation:wooHello .78s ease-out both}
+ html[data-motion=on] .wooWave .wooLens:after{animation:wooShine .49s .23s ease-out}
+ html[data-motion=on] :is(.wooWave,#wooBrief[open] .wooCover) .wooStars svg{animation:wooTwinkle .62s ease-out}
+ html[data-motion=on] :is(.wooWave,#wooBrief[open] .wooCover) .wooStars svg:nth-child(2){animation-delay:.12s}
+ html[data-motion=on] :is(.wooWave,#wooBrief[open] .wooCover) .wooStars svg:nth-child(3){animation-delay:.19s}
+ html[data-motion=on] #wooBrief[open]{animation:wooOpen .18s ease-out}
+ html[data-motion=on] #wooBrief[open] .wooCover img{animation:wooRun .43s ease-out both}
+ html[data-motion=on] .newSignal:after{content:'';position:absolute;top:4px;left:-25.5px;width:15px;height:15px;border:2px solid var(--blue);border-radius:50%;pointer-events:none;opacity:0;animation:newsArrival .87s ease-out}
+ html[data-motion=on] .newSignal :is(h3,strong){animation:headlineIn .19s ease-out}
+ html[data-motion=on] .wooThanks img{animation:wooGift .44s ease-out both}
+ html[data-motion=on] .wooSaved svg{animation:wooPop .19s ease-out}
+ html[data-motion=on] .filters button:active{transform:scale(.97)}
+ html[data-motion=on] .filters button{transition:transform .14s ease-out}
+ html[data-motion=on] .navMoved nav .on:after{animation:navIn .18s ease-out}
+ html[data-motion=on] .wooFace:active .wooTab{transform:translateY(1px)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ html[data-motion=on] :is(.wooPeek,.featureLink button,.story .photo,.hotLinks .tlogo,.wooLinks .wooIcon,.ranks .tlogo,.save svg){transition:transform .18s ease-out}
+ html[data-motion=on] .wooFace:hover .wooPeek{transform:translateY(-3px) rotate(-4deg)}
+ html[data-motion=on] .wooFace:hover .wooLens:after{animation:wooShine .52s ease-out}
+ html[data-motion=on] :is(.story .artLink,.hotLinks a,.wooLinks a,.ranks a):hover :is(.photo,.tlogo,.wooIcon),html[data-motion=on] .save:hover svg,html[data-motion=on] .featureLink button:hover{transform:translateY(-2px)}
+}
+@keyframes wooHello{0%{transform:translateY(82%) rotate(-7deg);opacity:0}38%{transform:translateY(-4%) rotate(-4deg);opacity:1}60%{transform:translateY(2%) rotate(2deg)}100%{transform:none}}
+@keyframes wooShine{0%{opacity:0;transform:translateX(-10px) skewX(-25deg)}35%{opacity:.6}100%{opacity:0;transform:translateX(69px) skewX(-25deg)}}
+@keyframes wooTwinkle{0%{opacity:0;transform:scale(.6) rotate(-28deg)}45%{opacity:1;transform:scale(1.25) rotate(12deg)}100%{transform:none;opacity:1}}
+@keyframes wooOpen{from{opacity:0;transform:translateY(7px)}}
+@keyframes wooRun{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes newsArrival{from{opacity:.86;transform:scale(.6)}to{opacity:0;transform:scale(2.1)}}
+@keyframes headlineIn{from{transform:translateY(-3px);opacity:.62}}
+@keyframes wooGift{0%{transform:rotate(-12deg) scale(.76)}55%{transform:rotate(5deg) scale(1.04)}100%{transform:none}}
+@keyframes wooPop{50%{transform:scale(1.19)}}
+@keyframes navIn{from{transform:scaleX(.35);opacity:.4}}

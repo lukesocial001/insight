@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./ave-logo.svg"><title>Ave Insight · 洞察</title><meta name="description" content="浏览 Ave 链上叙事、市场快讯、日报、周报与官方教程。">
+<link rel="stylesheet" href="template.css"><link rel="stylesheet" href="insight.css"><link rel="stylesheet" href="academy.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ai-theme')==='dark'?'dark':'light'}catch(_){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="daily-view.css"><link rel="stylesheet" href="pulse.css"><link rel="stylesheet" href="cards.css"><link rel="stylesheet" href="mascot.css"><link rel="stylesheet" href="reading.css">
+</head>
+<body>
+<svg class="wooDefs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<clipPath id="wooSilhouette" clipPathUnits="objectBoundingBox">
+<path transform="scale(.00048828125)" d="M309 2048Q477 1738 663 1575Q669 1539 703 1525C486 1430 444 1273 505 1090Q464 1050 508 911C393 753 366 403 451 308C534 240 731 481 795 632Q1035 550 1257 631C1317 466 1534 195 1602 311C1690 466 1660 785 1546 911Q1593 1062 1550 1095C1620 1330 1517 1447 1357 1522Q1420 1536 1420 1579Q1581 1742 1760 2048Z"/>
+</clipPath></defs></svg>
+<dialog id="wooBrief" aria-labelledby="wooTitle"></dialog>
+<div class="ticker"><div class="in" id="ticker"></div></div>
+<header><div class="bar">
+<a class="logo" href="#/" aria-label="Ave Insight 首页"><img class="mark" src="ave-logo.svg" width="32" height="29" alt=""><span>Ave Insight</span></a>
+<nav id="nav" aria-label="主导航"></nav>
+<div class="tools">
+<button class="search" id="finder" type="button" aria-label="搜索代币、合约、话题和教程"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m21 21-5.1-5.1"/></svg><span>搜索代币 / 合约 / 话题</span><kbd>/</kbd></button>
+<a class="ibtn" id="savedLink" href="#/saved" title="我的收藏" aria-label="我的收藏"></a>
+<button class="ibtn" data-act="theme" aria-label="切换深浅色" title="切换深浅色" id="themeBtn"></button>
+<a class="cta" href="https://ave.ai/?utm_source=ave_insight&amp;utm_medium=header" target="_blank" rel="noopener">打开 Ave <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
+</div></div></header>
+<main id="app"></main>
+<footer><div class="in">
+<div><a href="#/" class="logo"><img src="ave-logo.svg" alt="" width="26" height="24">Ave Insight</a><p>链上叙事、市场快讯与投研周报</p></div>
+<div><h4>洞察</h4><a href="#/flash">快讯</a><a href="#/brief">日报</a><a href="#/research">投研周报</a><a href="#/topics">专题</a></div>
+<div><h4>探索</h4><button type="button" class="openWoo" data-woo-open aria-haspopup="dialog" aria-controls="wooBrief">爱呜呜速览</button><a href="#/interview">访谈与 AMA</a><a href="#/news">Ave 动态</a><a href="#/academy">学院</a><a href="#/saved">我的收藏</a></div>
+<div><h4>来源与说明</h4><a href="#/about">数据与版本</a><a href="https://daily.aveai.trade/latest/" target="_blank" rel="noopener">当期日报 ↗</a><a href="https://ave.ai" target="_blank" rel="noopener">Ave.ai ↗</a></div>
+<div class="risk">日报行情和风险信息为各期历史快照，仅供参考，不构成投资建议。</div>
+</div></footer>
+<dialog id="lookup" aria-label="站内搜索"><div class="lookup-line"><input type="search" id="query" autocomplete="off" placeholder="搜索代币、合约地址、标题、访谈、教程…" aria-label="搜索关键词"><button id="closeSearch" aria-label="关闭搜索">关闭</button></div><div id="results"></div></dialog>
+<div class="toast" role="status" id="toast"></div>
+<script src="data.js"></script><script src="editions.js"></script><script src="weeklies.js"></script><script src="signal.js"></script>
+<script src="extra.js"></script><script src="interviews.js"></script><script src="images.js"></script>
+<script src="template.js"></script><script src="academy.js"></script><script src="academy-ui.js"></script><script src="pulse.js"></script><script src="pulse-ui.js"></script><script src="hot.js"></script><script src="daily-view.js"></script><script src="weekly-tokens.js"></script><script src="cards.js"></script><script src="ave-native.js"></script><script src="mascot.js"></script><script src="insight.js"></script>
+</body></html>

@@ -1,0 +1,90 @@
+/* Ave's own official tutorials. Keep the original site's colors, typography and surfaces. */
+.eduTop{gap:12px;align-items:center}
+.eduSource,.eduBack>a{display:inline-flex;align-items:center;gap:4px;color:var(--blue);font-size:14px;font-weight:550}
+.card.eduPanel{padding:22px 24px}
+.eduPanel+.eduPanel{margin-top:18px}
+.eduHead,.eduBottom,.filmNav,.eduBack,.eduLang{display:flex;align-items:center}
+.eduHead,.eduBottom{justify-content:space-between;gap:12px}
+.eduHead h2{font-weight:670}
+.eduLang{padding:3px;background:var(--sub);border:1px solid var(--line);border-radius:9px;gap:2px;flex-shrink:0}
+.eduLang a{padding:0 12px;font-size:13px;font-weight:550;color:var(--muted);min-width:46px;line-height:27px;text-align:center;border-radius:6px}
+.eduLang a[aria-current]{background:var(--card);color:var(--blue);box-shadow:0 1px 3px #182c5620}
+.videoStrip.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:17px 0 13px;align-items:stretch;scroll-snap-type:x mandatory}
+.videoCard{display:block;color:var(--ink);scroll-snap-align:start}
+.videoCard:focus-visible{outline-offset:-2px;border-radius:12px}
+.filmStill{position:relative;border-radius:12px;overflow:hidden;height:clamp(120px,11vw,152px);display:flex;justify-content:center;padding-top:16px;background:var(--tint)}
+.filmStill::before{content:"";position:absolute;inset:0;background:linear-gradient(136deg,#ffffff5e,transparent 70%)}
+.still0{--tint:#b8d5ff}.still1{--tint:#c8eedf}.still2{--tint:#cfd1ff}.still3{--tint:#bde6fc}.still4{--tint:#c2d0f1}
+.filmStill img{width:58%;aspect-ratio:0.462;align-self:start;position:relative;border:3px solid #1b263b;border-radius:16px;box-shadow:0 8px 20px #23437130}
+.filmStill span{position:absolute;right:9px;bottom:9px;display:flex;align-items:center;gap:3px;background:#0c1731de;border-radius:6px;color:#fff;padding:2px 7px;font:550 12px/18px 'Segoe UI',sans-serif}
+.videoCard:hover .filmStill span,.videoCard:focus-visible .filmStill span{background:#116ef5}
+.videoCard strong,.docCard strong{display:block;font-size:16px;line-height:1.5;font-weight:620}
+.videoCard strong{margin:10px 2px 0}
+.eduBottom .eduSource{font-size:13px}
+.filmNav{display:none;gap:8px}
+.filmNav button{width:36px;height:34px;border-radius:9px;border:1px solid var(--line);color:var(--muted)}
+.filmNav button:disabled{opacity:.44;cursor:default;color:var(--muted)}
+.eduDocs .filters{padding:0}
+.docGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;margin-top:15px}
+.docCard{border-top:1px solid var(--line);padding:17px 0;display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:13px}
+.docCard>svg{color:var(--muted)}
+.eduIcon{display:grid;place-items:center;background:var(--soft);color:var(--blue);width:42px;height:42px;border-radius:12px}
+.docCard small{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-top:4px}
+.docCard:hover>svg{color:var(--blue)}
+.eduBack{margin-bottom:15px}
+.learnView.card{display:grid;align-items:start;grid-template-columns:minmax(245px,36%) minmax(0,1fr);gap:clamp(20px,4vw,60px);padding:28px}
+.learnMedia{display:grid;place-items:center;border-radius:14px;background:var(--sub);border:1px solid var(--line);padding:19px 0}
+.learnMedia video{display:block;height:min(68dvh,665px);aspect-ratio:9/19.5;max-width:100%;width:auto;background:#0e1729;object-fit:contain;border-radius:14px}
+.learnBody{padding:8px 18px 5px 0;min-width:0;color:var(--body);font-size:16px;line-height:1.8}
+.eduMeta{color:var(--blue);font-size:13px;font-weight:580}
+.learnBody h1{font-size:26px;line-height:1.45;margin:9px 0 22px}
+.learnBody h3{font-size:16px;margin:16px 0 4px}
+.learnBody p,.learnBody ol{margin:4px 0 12px}
+.learnBody ol{padding-left:1.35em;list-style:decimal}
+.learnBody li{padding-left:3px;margin-bottom:6px}
+.learnBody li::marker{color:var(--blue);font-weight:650}
+.learnBody .acts{margin:20px 0}
+.nextLessons{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.nextLessons h2{font-size:17px;margin-bottom:6px}
+.nextLessons a{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:14px}
+.nextLessons small{margin-left:auto;font-size:13px;color:var(--muted)}
+.nextLessons svg{color:var(--blue)}
+@media(max-width:1000px){
+ .docGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+ .card.eduPanel,.card.learnView{padding:19px}
+ .filmStill img{width:75%}
+ .videoCard strong,.docCard strong{font-size:15px}
+}
+@media(max-width:810px){
+ .learnBody{padding:0}
+ .eduDocs .eduHead{align-items:stretch;flex-direction:column;gap:10px}
+ .videoStrip.filters{display:flex}
+ .videoCard{flex:0 0 calc((100% - 28px)/3)}
+ .filmNav{display:flex}
+}
+@media(max-width:680px){
+ .card.eduPanel,.card.learnView{padding:15px 16px}
+ .eduTop h1{font-size:22px}
+ .eduHead h2{font-size:17px}
+ .eduLang a{padding:0 9px;min-width:40px}
+ .videoStrip.filters{padding:14px 0 10px}
+ .videoCard{flex:0 0 calc((100% - 14px)/2)}
+ .videoCard strong{font-size:14px;line-height:1.5;margin-top:8px}
+ .filmStill{padding-top:11px;height:111px}
+ .filmStill img{border-width:2px;border-radius:12px;width:66%}
+ .eduPanel+.eduPanel{margin-top:12px}
+ .eduDocs .filters{flex-wrap:wrap;gap:5px}
+ .eduDocs .filters button{font-size:12px;padding:0 8px;line-height:30px}
+ .docGrid{grid-template-columns:1fr;margin:12px 0 0}
+ .docCard{padding:13px 0;gap:12px}
+ .eduIcon{width:38px;height:38px}
+ .docCard:last-child{padding-bottom:0}
+ .card.learnView{grid-template-columns:1fr;gap:16px}
+ .learnMedia{padding:10px 0}
+ .learnMedia video{height:min(54dvh,470px)}
+ .learnBody{font-size:15px}
+ .learnBody h1{font-size:22px;margin:5px 0 12px}
+ .eduBack{margin-bottom:12px}
+}
+@media(max-width:390px){.eduDocs .filters button{padding:0 6px}}
+@media(max-width:359px){.eduDocs .filters button{flex:1 0 28%}.videoCard strong{font-size:13px}}
