@@ -32,9 +32,11 @@ function guideList(){
 }
 function pageAcademy(key,locale){
  const lang=key==='en'||locale==='en'?'en':'zh',en=lang==='en';
+ if(key==='read')return centerReader(locale);
  if(key&&key!=='en')return lessonPage(key,lang);
  const videos=courses[lang];
- return `<div class="pageHeading eduTop"><h1>Ave 学院</h1>${outbound(courses.home,'官方文档','eduSource')}</div>
+ return `<div class="pageHeading eduTop"><h1>Ave 学院</h1><div class="centerTopLinks">${outbound(learningHome,'课程原站','eduSource')}${outbound(courses.home,'官方文档','eduSource')}</div></div>
+ ${centerPanel()}
  <section class="card eduPanel"><div class="eduHead"><h2>${en?'Communities & Livestreams':'社群与直播'}</h2>${langSwitch(lang)}</div>
  <div class="videoStrip filters" lang="${lang}">${videos.map((v,i)=>`<a href="${eduRoute(v.id,lang)}" class="videoCard">
  <div class="filmStill still${i}"><img src="${v.poster}" alt=""><span>${playGlyph} ${eduClock(v.duration)}</span></div>
@@ -73,4 +75,166 @@ document.addEventListener('click',event=>{
   const strip=$('.videoStrip'),dx=($('.videoCard').offsetWidth+14)*2;
   strip.scrollBy({left:dx*Number(btn.dataset.shift),behavior:document.documentElement.dataset.motion==='on'?'smooth':'instant'});
  }
+});
+
+// The lesson directory is a dated snapshot. Original articles load only on request.
+const learningHome='https://ave-center.github.io/';
+const centerLessons=[
+ {"id":7,"title":"钱包安全入门：助记词与交易风险","group":"钱包安全","level":"","keys":"新手 安全 助记词 防骗"},
+ {"id":87,"title":"Ave 社交功能与社群操作","group":"产品教程","level":"图文与视频","keys":"社群 直播 好友 聊天"},
+ {"id":30,"title":"Ave Wallet 安卓版下载与注册","group":"产品教程","level":"视频","keys":"Android 钱包"},
+ {"id":8,"title":"Ave Wallet iOS 版下载与注册","group":"产品教程","level":"视频","keys":"苹果 iPhone 钱包"},
+ {"id":33,"title":"Ave Perp DEX 合约交易指南","group":"产品教程","level":"","keys":""},
+ {"id":31,"title":"Robinhood Chain 链上交易教程","group":"产品教程","level":"","keys":"Robinhood Chain"},
+ {"id":83,"title":"如何使用 Ave 跨链功能","group":"产品教程","level":"","keys":""},
+ {"id":35,"title":"Ave 链上交易速度与费率","group":"产品教程","level":"","keys":"费率"},
+ {"id":32,"title":"Stable 链 Meme 币交易入门","group":"产品教程","level":"","keys":""},
+ {"id":25,"title":"访谈｜四次归零后，如何留住利润","group":"实战经验","level":"访谈特辑","keys":"52Hz_eth 人物访谈"},
+ {"id":9,"title":"复盘｜经历五次归零之后","group":"实战经验","level":"访谈特辑","keys":""},
+ {"id":11,"title":"从池子变化识别拉升与抛售","group":"实战经验","level":"经验分享","keys":""},
+ {"id":12,"title":"早期代币交易的策略探索","group":"实战经验","level":"经验分享","keys":""},
+ {"id":13,"title":"一个交易者的三年回顾","group":"实战经验","level":"经验分享","keys":""},
+ {"id":14,"title":"麦总谈二段交易与做市","group":"实战经验","level":"经验分享","keys":""},
+ {"id":15,"title":"麦总谈 Meme 项目方","group":"实战经验","level":"经验分享","keys":""},
+ {"id":16,"title":"一个 Meme 币能活多久","group":"实战经验","level":"经验分享","keys":""},
+ {"id":17,"title":"一级市场的二段交易","group":"实战经验","level":"经验分享","keys":""},
+ {"id":18,"title":"Meme 短线博弈心得","group":"实战经验","level":"经验分享","keys":""},
+ {"id":19,"title":"如何给 Meme 叙事分类","group":"实战经验","level":"经验分享","keys":""},
+ {"id":20,"title":"交易时怎样识别自己的 FOMO","group":"实战经验","level":"经验分享","keys":""},
+ {"id":21,"title":"玩 Meme 的几次反思","group":"实战经验","level":"经验分享","keys":""},
+ {"id":22,"title":"一位交易者的 Meme 市场经历","group":"实战经验","level":"经验分享","keys":""},
+ {"id":24,"title":"从六个 Meme 项目看市场变化","group":"实战经验","level":"经验分享","keys":""},
+ {"id":23,"title":"短期抄底实战复盘","group":"实战经验","level":"经验分享","keys":""},
+ {"id":38,"title":"从交易所提币到第一笔链上交易","group":"Meme 现货","level":"初级课程","keys":"新手 首笔交易 提币转账"},
+ {"id":39,"title":"进阶自动交易策略设置","group":"Meme 现货","level":"初级课程","keys":"自动交易策略"},
+ {"id":40,"title":"扫链入门：从哪里开始","group":"Meme 现货","level":"初级课程","keys":""},
+ {"id":41,"title":"如何看 Ave 行情榜单","group":"Meme 现货","level":"初级课程","keys":""},
+ {"id":42,"title":"从社群查到发币信息","group":"Meme 现货","level":"初级课程","keys":""},
+ {"id":43,"title":"AI Agent 与 Meme 叙事","group":"Meme 现货","level":"初级课程","keys":""},
+ {"id":44,"title":"预测市场如何实现代币化","group":"Meme 现货","level":"初级课程","keys":""},
+ {"id":45,"title":"现实世界资产与 RWA 叙事","group":"Meme 现货","level":"初级课程","keys":"RWA 现实世界资产"},
+ {"id":46,"title":"发射平台与新币首发","group":"Meme 现货","level":"初级课程","keys":""},
+ {"id":47,"title":"建立自己的链上地址库","group":"Meme 现货","level":"中级课程","keys":"P小将 扫链 钱包地址 监控地址"},
+ {"id":48,"title":"从筹码结构辨别地址类型","group":"Meme 现货","level":"中级课程","keys":""},
+ {"id":49,"title":"如何读懂地址气泡图","group":"Meme 现货","level":"中级课程","keys":"高阶地址识别 bubble map"},
+ {"id":50,"title":"流动性与交易对怎么读","group":"Meme 现货","level":"中级课程","keys":"高阶地址识别 LP 流动性池 池子配对"},
+ {"id":51,"title":"如何识别聪明钱地址","group":"Meme 现货","level":"中级课程","keys":""},
+ {"id":52,"title":"KOL 榜单上的地址线索","group":"Meme 现货","level":"中级课程","keys":""},
+ {"id":53,"title":"聪明钱跟单入门","group":"Meme 现货","level":"中级课程","keys":""},
+ {"id":54,"title":"Ave 信号广场入门","group":"Meme 现货","level":"中级课程","keys":""},
+ {"id":55,"title":"信号广场进阶案例","group":"Meme 现货","level":"中级课程","keys":""},
+ {"id":56,"title":"内盘交易案例","group":"Meme 现货","level":"高级课程","keys":""},
+ {"id":57,"title":"外盘一段与短线博弈","group":"Meme 现货","level":"高级课程","keys":""},
+ {"id":58,"title":"外盘二段与回调交易","group":"Meme 现货","level":"高级课程","keys":""},
+ {"id":59,"title":"交易所上市预期与市场策略","group":"Meme 现货","level":"高级课程","keys":""},
+ {"id":60,"title":"什么是永续合约","group":"永续合约","level":"初级课程","keys":"Perp 合约 Perp DEX Perp 合约 Crypto"},
+ {"id":61,"title":"永续合约如何上链","group":"永续合约","level":"初级课程","keys":"Perp 合约 Perp DEX"},
+ {"id":62,"title":"链上永续合约交易所入门","group":"永续合约","level":"初级课程","keys":"Perp 合约 Perp DEX"},
+ {"id":63,"title":"看懂合约市场的实时数据","group":"永续合约","level":"中级课程","keys":"Perp 合约 Perp DEX"},
+ {"id":64,"title":"如何使用 K 线图表","group":"永续合约","level":"中级课程","keys":"Perp 合约 Perp DEX"},
+ {"id":65,"title":"订单簿与市场结构","group":"永续合约","level":"中级课程","keys":"Perp 合约 Perp DEX"},
+ {"id":66,"title":"合约账户与开仓设置","group":"永续合约","level":"中级课程","keys":"Perp 合约 Perp DEX"},
+ {"id":67,"title":"账户资产、盈亏与风险指标","group":"永续合约","level":"中级课程","keys":"Perp 合约 Perp DEX 保证金 盈亏"},
+ {"id":68,"title":"管理仓位与订单","group":"永续合约","level":"中级课程","keys":"Perp 合约 Perp DEX"},
+ {"id":69,"title":"Ave 永续合约交易流程","group":"永续合约","level":"高级课程","keys":"Perp 合约 Perp DEX"},
+ {"id":70,"title":"合约策略实战案例","group":"永续合约","level":"高级课程","keys":"Perp 合约 Perp DEX"},
+ {"id":72,"title":"美股入门：全球投资者在关注什么","group":"链上美股","level":"初级课程","keys":""},
+ {"id":73,"title":"传统美股交易的限制","group":"链上美股","level":"初级课程","keys":""},
+ {"id":74,"title":"从股票到链上代币","group":"链上美股","level":"初级课程","keys":""},
+ {"id":75,"title":"Ave 的链上美股布局","group":"链上美股","level":"初级课程","keys":""},
+ {"id":76,"title":"认识 Ondo 和 xStock","group":"链上美股","level":"初级课程","keys":"Ondo xStock 美股"},
+ {"id":77,"title":"链上美股的企业和产业分布","group":"链上美股","level":"中级课程","keys":""},
+ {"id":78,"title":"读懂 Ave 链上美股页面","group":"链上美股","level":"中级课程","keys":""},
+ {"id":79,"title":"美股现货与合约有什么区别","group":"链上美股","level":"中级课程","keys":""},
+ {"id":80,"title":"链上美股现货交易入门","group":"链上美股","level":"中级课程","keys":""},
+ {"id":81,"title":"美股合约与风险管理","group":"链上美股","level":"中级课程","keys":""},
+ {"id":86,"title":"Perp DEX 如何衡量真实用户","group":"热门内容","level":"","keys":""},
+ {"id":85,"title":"Meme 币的跨链趋势","group":"热门内容","level":"行业热点","keys":""},
+ {"id":84,"title":"Base、Robinhood 与 BSC 生态观察","group":"热门内容","level":"","keys":""},
+ {"id":82,"title":"Robinhood Chain 与股票代币化","group":"热门内容","level":"热门话题","keys":""},
+ {"id":71,"title":"比特币、Solana 与永续合约市场","group":"热门内容","level":"行业热点","keys":""},
+ {"id":37,"title":"StableChain 的 Meme 生态","group":"热门内容","level":"资金跟踪","keys":""},
+ {"id":36,"title":"从黄金电子盘到去中心化交易所","group":"热门内容","level":"科普","keys":""}
+];
+const centerByID=new Map(centerLessons.map(row=>[row.id,row]));
+const centerRoute=id=>'#/academy/read/'+id;
+const centerTopics=['Meme 现货','永续合约','链上美股'];
+const centerPicks=[87,47,45,39,38,7];
+const centerBasics=[7,30,8,38,40,60,72];
+const centerCategories=['精选','新手入门','产品教程','实战经验','专题课程','热门内容','全部'];
+const centerIcons={'产品教程':'mobile','实战经验':'users','热门内容':'pulse','Meme 现货':'compass','永续合约':'chart','链上美股':'pie','钱包安全':'shield'};
+const centerState={group:'精选',topic:'全部',limit:6,query:''};
+const centerLessonIcons={87:'users',47:'wallet',45:'pie',39:'settings',38:'target',7:'shield'};
+const centerTag=row=>[row.group,row.level].filter(Boolean).join(' · ');
+const centerSearch=row=>[row.title,row.group,row.level,row.keys,centerTopics.includes(row.group)?'专题课程':'',centerBasics.includes(row.id)?'新手入门':''].join(' ');
+educationSearch.push(...centerLessons.map(row=>[centerRoute(row.id),'学院 · '+row.group,row.title,'Ave 学院 学习中心 '+centerSearch(row)]));
+function centerChoices(){
+ const {group,topic,query}=centerState;
+ const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ if(words.length)return centerLessons.filter(row=>words.every(q=>centerSearch(row).toLowerCase().includes(q)));
+ if(group==='精选')return centerPicks.map(id=>centerByID.get(id));
+ if(group==='新手入门')return centerBasics.map(id=>centerByID.get(id));
+ if(group==='专题课程')return centerLessons.filter(row=>centerTopics.includes(row.group)&&(topic==='全部'||row.group===topic));
+ return centerLessons.filter(row=>group==='全部'||row.group===group);
+}
+function centerRows(){
+ const all=centerChoices(),rows=all.slice(0,centerState.limit);
+ const more=all.length-rows.length;
+ return '<div class="centerRows">'+rows.map(row=>
+   `<a href="${centerRoute(row.id)}" class="centerEntry"><span class="eduIcon">${eduIcon(centerLessonIcons[row.id]||centerIcons[row.group]||'book')}</span><span><strong>${esc(row.title)}</strong><small>${esc(centerTag(row))}</small></span>${ico('right',15)}</a>`
+ ).join('')+'</div>'+
+ (rows.length?'':'<p class="centerEmpty">没有找到相关课程。<button data-center-reset>清空搜索</button></p>')+
+ `<div class="centerBottom"><small role="status">${all.length?(all.length===rows.length?(centerState.query?'找到 ':centerState.group==='精选'?'精选 ':'共 ')+rows.length+' 篇':'已显示 '+rows.length+' / '+all.length+' 篇'):'0 篇'}</small>
+ ${more?'<button data-center-more>加载更多</button>':centerState.group==='精选'&&!centerState.query?'<button data-center-all>全部课程 '+ico('right',14)+'</button>':''}</div>`;
+}
+function centerTabs(){
+ const buttons=(names,key,active)=>names.map(name=>`<button type="button" data-${key}="${name}" aria-pressed="${active===name}">${name}</button>`).join('');
+ return `<div class="filters centerGroups" aria-label="学习中心分类">${buttons(centerCategories,'center-group',centerState.query?'全部':centerState.group)}</div>`+
+ (centerState.group==='专题课程'&&!centerState.query?`<div class="filters centerTopics" aria-label="课程专题">${buttons(['全部',...centerTopics],'center-topic',centerState.topic)}</div>`:'');
+}
+function centerPanel(){
+ return `<section class="card eduPanel centerPanel" aria-labelledby="centerHeading">
+   <div class="eduHead"><h2 id="centerHeading">学习中心 <small>${centerLessons.length} 篇</small></h2>
+   <label class="centerInput"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" maxlength="60" aria-label="搜索学习中心课程" placeholder="搜索课程、话题" value="${esc(centerState.query)}" id="centerFind"></label></div>
+   <div id="centerTabs">${centerTabs()}</div><div id="centerResults">${centerRows()}</div>
+ </section>`;
+}
+function centerReader(key){
+ const row=centerByID.get(Number(key));
+ if(!row||String(row.id)!==key)return empty('未找到这篇课程','#/academy','返回学院');
+ const link=learningHome+'article/'+row.id;
+ const mode=document.documentElement.dataset.theme==='dark'?'?mode=dark':'';
+ return `<section class="centerReading"><div class="eduHead eduBack"><a href="#/academy">${ico('left',16)} 返回学院</a>
+ ${outbound(link,'打开原文','eduSource')}</div>
+ <h1 class="centerTitle">${esc(row.title)}</h1>
+ <iframe class="centerReader" title="${esc(row.title)}" src="${link+mode}" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" allow="fullscreen" allowfullscreen></iframe>
+ <div class="centerCredits">来源 ${outbound(learningHome,'Ave 学习中心','eduSource')}</div></section>`;
+}
+document.addEventListener('input',e=>{
+ if(e.target.id!=='centerFind')return;
+ centerState.query=e.target.value;
+ centerState.limit=6;
+ $('#centerTabs').innerHTML=centerTabs();
+ $('#centerResults').innerHTML=centerRows();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.centerPanel button');if(!b)return;
+ const d=b.dataset;
+ if(d.centerMore!==undefined){
+   const old=centerState.limit;
+   centerState.limit+=12;
+   $('#centerResults').innerHTML=centerRows();
+   if(e.detail===0)document.querySelectorAll('.centerEntry')[old]?.focus();
+   return;
+ }
+ if(d.centerReset!==undefined)centerState.group='精选';
+ else if(d.centerAll!==undefined)centerState.group='全部';
+ else if(d.centerGroup)centerState.group=d.centerGroup;
+ else if(!d.centerTopic)return;
+ centerState.limit=6;centerState.topic=d.centerTopic||'全部';
+ centerState.query='';$('#centerFind').value='';
+ $('#centerTabs').innerHTML=centerTabs();
+ $('#centerResults').innerHTML=centerRows();
+ if(d.centerReset!==undefined)$('#centerFind').focus();
+ else if(e.detail===0)document.querySelector((d.centerTopic?'.centerTopics':'.centerGroups')+' [aria-pressed=true]')?.focus();
 });
