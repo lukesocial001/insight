@@ -4,6 +4,7 @@ const D=[...window.EDITIONS,...window.DAILY],W=window.WEEKLIES,IVS=window.INTERV
 const ICONS={
   save:'<path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/>',
   arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>', left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',
+  x:'<path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/>',
   bolt:'<path fill="currentColor" stroke="none" d="M14 1 3 14h7l-1 9 12-14h-8z"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   up:'<path d="M5 19 19 5m-12 0h12v12"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>',
@@ -224,7 +225,13 @@ function pageHome(){return `<div class="grid homepage"><div class="maincol"><sec
  <section class="card feed" id="stream">${homeList()}</section>
  ${sectionHead('投研周报','#/research')}${weeklyCard(W[0])}
  ${sectionHead('访谈与 AMA','#/interview')}<div class="cols2">${profileCard(IV.profiles[0])}${amaCard(IV.ama[0],0)}</div></div>
- <aside>${timeline()}${rankCard()}${dexCard()}${topicCard()}</aside></div>`}
+ <aside>${timeline()}
+ <a class="card side followX" href="https://x.com/AveInsight" target="_blank" rel="noopener noreferrer" aria-label="在 X 上关注 @AveInsight">
+  <img src="ave-logo.svg" alt="" width="42" height="42">
+  <span><b>@AveInsight</b><small>早晚报精选和当天主线</small></span>
+  <span class="followAction">${ico('x',16)}关注</span>
+ </a>
+ ${rankCard()}${dexCard()}${topicCard()}</aside></div>`}
 
 function tokCard(t,ref){
  const url=tokenUrl(t,ref);if(!url)return '';return `<div class="tcard" tabindex="-1" ${cardData(t)}>
