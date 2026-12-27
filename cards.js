@@ -3,7 +3,7 @@
 // No trade URL is inferred from a symbol, ticker price, pool or news text.
 const tokenNetworks=new Map(Object.entries({
  sol:'solana',solana:'solana',bsc:'bsc',bnb:'bsc',eth:'eth',ethereum:'eth',
- base:'base',ely:'elysium',elysium:'elysium',robin:'robinhood',robinhood:'robinhood'
+ base:'base',ely:'elysium',elysium:'elysium',robin:'robinhood',robinhood:'robinhood',xlayer:'xlayer','x layer':'xlayer'
 }));
 function tokenNetwork(t){return tokenNetworks.get(String(t.chain||'').trim().toLowerCase())}
 function tokenUrl(t,ref,medium='daily'){

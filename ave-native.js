@@ -44,7 +44,7 @@
     const card = link.closest('[data-token-card]');
     if (!card) return;
     const {ca: token, chainKey: chain} = card.dataset;
-    if (!token || !/^(solana|bsc|eth|base|robinhood|elysium)$/.test(chain)) return;
+    if (!token || !/^(solana|bsc|eth|base|robinhood|elysium|xlayer)$/.test(chain)) return;
     const valid = chain === 'solana' ? /^[1-9A-HJ-NP-Za-km-z]{32,44}$/ : /^0x[0-9a-fA-F]{40}$/;
     if (!valid.test(token)) return;
 
